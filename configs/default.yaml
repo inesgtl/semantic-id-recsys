@@ -1,0 +1,5 @@
+data_dir: data
+encoder: sentence-transformers/all-MiniLM-L6-v2
+top_k: 10
+head_fraction: 0.2   # long-tail = tout sauf les 20 % d'items les plus populaires (train)
+seed: 42

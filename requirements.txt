@@ -1,0 +1,9 @@
+# Env principal. GRID et RecBole auront leurs propres environnements.
+# Apres installation : pip freeze > requirements.lock.txt
+numpy<2
+pandas
+scipy
+scikit-learn
+pyyaml
+torch
+sentence-transformers

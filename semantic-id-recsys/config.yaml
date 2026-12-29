@@ -1,0 +1,22 @@
+# Variante C : Amazon Reviews 2023 - Video_Games + all-MiniLM-L6-v2
+variant: C
+seed: 42
+
+paths:
+  reviews: data/raw/Video_Games.jsonl.gz
+  meta: data/raw/meta_Video_Games.jsonl.gz
+  processed: data/processed
+
+data:
+  k_core: 5            # 5-core (utilisateurs ET items)
+  max_words: 200       # troncature du texte d'item
+  max_users: null      # ex: 20000 pour un sous-échantillon rapide sur CPU
+  head_fraction: 0.2   # top 20 % des items (popularité train) = "head", le reste = long-tail
+
+encoder:
+  name: minilm         # minilm | bge
+  models:
+    minilm: sentence-transformers/all-MiniLM-L6-v2
+    bge: BAAI/bge-base-en-v1.5
+  batch_size: 64
+  max_seq_length: 256
